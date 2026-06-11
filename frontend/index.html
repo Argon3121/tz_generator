@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тёплое ТЗ — генератор заданий</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div>
+                <div class="logo">Тёплое ТЗ</div>
+                <div class="subtitle">простой генератор заданий</div>
+            </div>
+            <div class="header-actions">
+                <button id="exportBtn" class="btn">Сохранить всё</button>
+                <button id="importBtn" class="btn">Загрузить</button>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <aside class="sidebar">
+                <div class="card">
+                    <div class="card-title">Мои проекты</div>
+                    <div id="projectList"></div>
+                    <button id="newProjectBtn" class="btn" style="width:100%; margin-top:0.8rem;">+ Новый проект</button>
+                </div>
+                <div class="card">
+                    <div class="card-title">История файлов</div>
+                    <div id="historyList"></div>
+                    <button id="clearHistoryBtn" class="btn" style="width:100%; margin-top:0.6rem;">Очистить</button>
+                </div>
+            </aside>
+
+            <section class="form-section">
+                <div class="card">
+                    <div class="card-title">Что делаем?</div>
+                    <div class="service-grid" id="serviceCards"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Расскажите о задаче</div>
+                    <div class="field">
+                        <label for="projectName">Название проекта</label>
+                        <input type="text" id="projectName" placeholder="Например: «Парсер цен»">
+                    </div>
+                    <div class="field">
+                        <label for="topic">Тематика</label>
+                        <input type="text" id="topic" placeholder="Интернет-магазин, финансы…">
+                    </div>
+                    <div class="field">
+                        <label for="description">Подробное описание</label>
+                        <textarea id="description" rows="6" placeholder="Опишите задачу своими словами…"></textarea>
+                        <div id="validationWarning" class="hint hidden" style="color:#b33;">Описание пока коротковато – лучше добавить деталей.</div>
+                    </div>
+                    <div id="dynamicFieldsContainer"></div>
+                    <div id="automationCheckboxWrapper" class="hidden">
+                        <label class="checkbox-label"><input type="checkbox" id="needAutomationChecklist"> Добавить чек-лист автоматизации</label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Дополнительно (по желанию)</div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" id="includeDeadline"> Сроки</label>
+                        <label class="checkbox-label"><input type="checkbox" id="includeBudget"> Бюджет</label>
+                        <label class="checkbox-label"><input type="checkbox" id="includeRisks"> Риски</label>
+                    </div>
+                    <div id="extraSectionsContainer"></div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Пожелания / требования</div>
+                    <div id="requirementsList"></div>
+                    <button id="addRequirementBtn" class="btn" style="margin-top:0.5rem;">+ Добавить строку</button>
+                </div>
+                <div class="action-buttons">
+                    <button id="generatePdfBtn" class="btn primary">Скачать PDF</button>
+                    <button id="generateTxtBtn" class="btn">Скачать TXT</button>
+                    <button id="generateMdBtn" class="btn">Скачать Markdown</button>
+                    <button id="copyMdBtn" class="btn">Копировать MD</button>
+                </div>
+            </section>
+
+            <aside class="preview-panel" id="livePreview">
+                <p class="preview-placeholder">Здесь появится предпросмотр,<br>когда вы заполните поля.</p>
+            </aside>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <input type="file" id="importFileInput" accept=".json" style="display:none;">
+    <script src="js/app.js"></script>
+</body>
+</html>
